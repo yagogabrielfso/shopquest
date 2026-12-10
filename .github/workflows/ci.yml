@@ -1,0 +1,17 @@
+﻿name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - run: dotnet restore ShopQuest.slnx
+      - run: dotnet format ShopQuest.slnx --verify-no-changes --no-restore
+      - run: dotnet build ShopQuest.slnx -c Release --no-restore
+      - run: dotnet test ShopQuest.slnx -c Release --no-build --collect:"XPlat Code Coverage"
