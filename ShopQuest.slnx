@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShopQuest.Api/ShopQuest.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/ShopQuest.SharedKernel/ShopQuest.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/ShopQuest.Modules.Catalog.Contracts/ShopQuest.Modules.Catalog.Contracts.csproj" />
+    <Project Path="src/Modules/Catalog/ShopQuest.Modules.Catalog/ShopQuest.Modules.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/ShopQuest.Modules.Notifications.Contracts/ShopQuest.Modules.Notifications.Contracts.csproj" />
+    <Project Path="src/Modules/Notifications/ShopQuest.Modules.Notifications/ShopQuest.Modules.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Orders/">
+    <Project Path="src/Modules/Orders/ShopQuest.Modules.Orders.Contracts/ShopQuest.Modules.Orders.Contracts.csproj" />
+    <Project Path="src/Modules/Orders/ShopQuest.Modules.Orders/ShopQuest.Modules.Orders.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Payments/">
+    <Project Path="src/Modules/Payments/ShopQuest.Modules.Payments.Contracts/ShopQuest.Modules.Payments.Contracts.csproj" />
+    <Project Path="src/Modules/Payments/ShopQuest.Modules.Payments/ShopQuest.Modules.Payments.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Catalog/">
+    <Project Path="tests/Catalog/ShopQuest.Modules.Catalog.Tests/ShopQuest.Modules.Catalog.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Notifications/">
+    <Project Path="tests/Notifications/ShopQuest.Modules.Notifications.Tests/ShopQuest.Modules.Notifications.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Orders/">
+    <Project Path="tests/Orders/ShopQuest.Modules.Orders.Tests/ShopQuest.Modules.Orders.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Payments/">
+    <Project Path="tests/Payments/ShopQuest.Modules.Payments.Tests/ShopQuest.Modules.Payments.Tests.csproj" />
+  </Folder>
+</Solution>
