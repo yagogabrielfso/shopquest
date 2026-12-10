@@ -22,7 +22,10 @@
     <Project Path="src/Modules/Payments/ShopQuest.Modules.Payments.Contracts/ShopQuest.Modules.Payments.Contracts.csproj" />
     <Project Path="src/Modules/Payments/ShopQuest.Modules.Payments/ShopQuest.Modules.Payments.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/ShopQuest.ArchitectureTests/ShopQuest.ArchitectureTests.csproj" />
+    <Project Path="tests/ShopQuest.IntegrationTests/ShopQuest.IntegrationTests.csproj" />
+  </Folder>
   <Folder Name="/tests/Catalog/">
     <Project Path="tests/Catalog/ShopQuest.Modules.Catalog.Tests/ShopQuest.Modules.Catalog.Tests.csproj" />
   </Folder>
