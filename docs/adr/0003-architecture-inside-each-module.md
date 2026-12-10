@@ -7,7 +7,7 @@ Date: 2026-12-10
 Orders and Payments hold the business rules; Catalog is mostly CRUD.
 
 ## Options considered
-- N-tier layers (UI → services → data)
+- N-tier layers (UI â†’ services â†’ data)
 - Clean / Onion
 - Hexagonal (ports & adapters)
 - Vertical slices (one folder per feature)
@@ -21,4 +21,3 @@ we chose hexagonal architeture because orders and payments have rules worth prot
 ## Consequences
 - The core owns its ports; HTTP, database and queues are replaceable adapters. Testable without infrastructure.
 - More interfaces; keep ports for real boundaries, not for everything.
-

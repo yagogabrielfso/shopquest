@@ -20,4 +20,3 @@ We chose one database, one schema per module because one server fits the budget 
 ## Consequences
 - Ownership is explicit and enforceable, and it costs one server.
 - No foreign keys or joins across schemas: modules integrate through contracts.
-

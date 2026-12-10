@@ -19,4 +19,3 @@ a modular monolith is one deployable, and its consumers land in one commit and o
 ## Consequences
 - One clone, atomic changes across modules, one CI, shared build settings.
 - The CI must build only what changed as the repository grows.
-

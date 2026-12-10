@@ -21,4 +21,3 @@ REST + ProblemDetails + Result pattern + validation in the pipeline. Two clients
 ## Consequences
 - Predictable errors, no exceptions for control flow, one place for validation.
 - A little more code per endpoint.
-

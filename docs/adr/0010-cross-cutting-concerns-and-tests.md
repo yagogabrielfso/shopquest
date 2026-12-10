@@ -13,12 +13,11 @@ The portfolio must prove the system works and that its boundaries hold.
 - Tests later
 
 ## Decision
-Tests later.
+Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests.
 
 ## Justification
 Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests. A portfolio must prove behavior and boundaries: integration tests on a real PostgreSQL (Testcontainers) catch what mocks hide, and architecture tests fail the build when a module reaches into another
 
 ## Consequences
-- Faster today.
-- Every refactoring in the next weeks is done blind; a portfolio without tests is not credible.
-
+- Cross-cutting code in one place; tests that catch real database behavior and broken boundaries.
+- Docker is needed to run the integration tests.

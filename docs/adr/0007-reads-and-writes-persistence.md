@@ -4,7 +4,7 @@ Status: Accepted
 Date: 2026-12-10
 
 ## Context
-Product pages are read about 100× more than they are written; orders have rules on every write.
+Product pages are read about 100Ã— more than they are written; orders have rules on every write.
 
 ## Options considered
 - CRUD with EF Core everywhere
@@ -21,4 +21,3 @@ we chose light cqrs: EF Core + repositories for writes, projections (EF or Dappe
 ## Consequences
 - Writes protect invariants; reads are fast, flat queries.
 - Two code paths per module.
-

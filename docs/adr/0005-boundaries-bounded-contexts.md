@@ -18,6 +18,5 @@ Bounded contexts with public contracts, and an anti-corruption layer for the pay
 we chose bounded contexts with public contracts and an ACL because tthat keeps the payment provider's model from leaking into your domain
 
 ## Consequences
-- Each module owns its model; the provider’s model never leaks in.
+- Each module owns its model; the providerâ€™s model never leaks in.
 - Some data is copied between contexts (the price at purchase time), on purpose.
-

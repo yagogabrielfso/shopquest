@@ -21,4 +21,3 @@ We chose Modular monolith because it's a system with 3 devs, and with requiremen
 ## Consequences
 - One deployable with strong module boundaries: the simplicity of a monolith now, the option of microservices later.
 - Boundaries must be enforced by tests, or it decays into a plain monolith.
-

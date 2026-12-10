@@ -21,4 +21,3 @@ we chose ddd where the domain is rich (orders, payments) because invariants like
 ## Consequences
 - Aggregates, value objects and domain events where the rules are; simple CRUD where they are not.
 - Two styles in one codebase: the team must know which module uses which.
-
