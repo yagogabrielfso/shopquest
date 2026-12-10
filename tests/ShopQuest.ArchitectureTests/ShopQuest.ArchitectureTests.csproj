@@ -18,4 +18,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Catalog\ShopQuest.Modules.Catalog\ShopQuest.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Orders\ShopQuest.Modules.Orders\ShopQuest.Modules.Orders.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Payments\ShopQuest.Modules.Payments\ShopQuest.Modules.Payments.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ShopQuest.Modules.Notifications\ShopQuest.Modules.Notifications.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\ShopQuest.SharedKernel\ShopQuest.SharedKernel.csproj" />
+  </ItemGroup>
+
 </Project>
