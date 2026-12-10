@@ -10,3 +10,4 @@
 - [0008. Communication between modules](0008-communication-between-modules.md) â€” Public contracts + mediator, and domain/integration events in process
 - [0009. API style and error handling](0009-api-style-and-error-handling.md) â€” REST + ProblemDetails + Result pattern + validation in the pipeline
 - [0010. Cross-cutting concerns and tests](0010-cross-cutting-concerns-and-tests.md) â€” Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests
+- [0011. Git workflow and quality gates](0011-git-workflow-and-quality-gates.md) - Branch per ticket, squash merge, automated quality gates on every PR
