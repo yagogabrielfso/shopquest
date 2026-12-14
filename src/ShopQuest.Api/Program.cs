@@ -1,5 +1,8 @@
 ﻿using ShopQuest.Modules.Catalog;
 using ShopQuest.Modules.Catalog.Adapters.Inbound;
+using ShopQuest.Modules.Orders;
+using ShopQuest.Modules.Orders.Adapters.Inbound;
+using ShopQuest.Modules.Payments;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddCatalog();
+builder.Services.AddOrders();
+builder.Services.AddPayments();
 
 var app = builder.Build();
 
@@ -19,5 +24,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapCatalogEndpoints();
+app.MapOrderEndpoints();
 
 app.Run();
