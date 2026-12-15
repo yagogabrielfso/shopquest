@@ -7,7 +7,7 @@ public sealed record PayOrderResult(bool Found, OrderStatus? Status, string? Pro
 
 public sealed class PayOrderHandler(IOrderRepository orders, IPayments payments)
 {
-    public async Task<PayOrderResult> HandleAsync(Guid orderId, CancellationToken ct = default)
+    public async Task<PayOrderResult> HandleAsync(Guid orderId, string idempotencyKey, CancellationToken ct = default)
     {
         var order = await orders.GetAsync(orderId, ct);
         if (order is null)
@@ -15,12 +15,16 @@ public sealed class PayOrderHandler(IOrderRepository orders, IPayments payments)
             return new PayOrderResult(false, null, "Order not found.");
         }
 
+        var key = $"{order.Id:N}:{idempotencyKey}";
         if (order.Status != OrderStatus.Placed)
         {
-            return new PayOrderResult(true, order.Status, "Only a placed order can be paid.");
+            var previous = await payments.FindAsync(key, ct);
+            return previous is null
+                ? new PayOrderResult(true, order.Status, "Only a placed order can be paid.")
+                : new PayOrderResult(true, order.Status, null);
         }
 
-        var outcome = await payments.ChargeAsync(order.Id, order.Total, ct);
+        var outcome = await payments.ChargeAsync(order.Id, order.Total, key, ct);
         if (outcome == PaymentOutcome.Approved)
         {
             order.MarkPaid();
