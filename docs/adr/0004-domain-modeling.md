@@ -16,7 +16,7 @@ Orders have states and invariants (cannot ship an unpaid order); payments must n
 DDD tactical where the domain is rich (Orders, Payments), CRUD elsewhere.
 
 ## Justification
-we chose ddd where the domain is rich (orders, payments) because invariants like "never ship an upaid order" and "never charge twice" belong inside aggregates, where no code path can skip them...
+An order controls its own state transitions. Payment retries also require coordination with storage and the provider. Simple catalog operations can use CRUD without that extra modeling.
 
 ## Consequences
 - Aggregates, value objects and domain events where the rules are; simple CRUD where they are not.

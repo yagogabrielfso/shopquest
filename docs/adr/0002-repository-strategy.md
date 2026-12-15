@@ -14,7 +14,7 @@ All the code is written by the same 3 developers; modules share contracts and bu
 Monorepo.
 
 ## Justification
-a modular monolith is one deployable, and its consumers land in one commit and one CI run. Polyrepo pays off when separete teams realease separately.
+A contract change and updates to its consumers can land in one commit and run through one CI pipeline. Separate repositories would add coordination overhead for a single deployment.
 
 ## Consequences
 - One clone, atomic changes across modules, one CI, shared build settings.

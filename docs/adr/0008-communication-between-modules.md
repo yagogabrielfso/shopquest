@@ -7,7 +7,7 @@ Date: 2026-12-10
 Placing an order must reserve stock, start a payment and send an email.
 
 ## Options considered
-- Modules call each otherâ€™s internal classes
+- Modules call each other’s internal classes
 - Public contracts + mediator, and domain/integration events in process
 - A message broker between modules from day 1
 - HTTP calls between modules
@@ -16,7 +16,7 @@ Placing an order must reserve stock, start a payment and send an email.
 Public contracts + mediator, and domain/integration events in process.
 
 ## Justification
-Public contracts + mediator, and domain/integration events in process. Contracts keep modules independent at compile time; in-process events keep reactions (email, stock) decoupled without running a broker
+Explicit contracts keep synchronous dependencies visible. In-process events can decouple secondary reactions such as email without requiring a broker.
 
 ## Consequences
 - Modules depend only on contracts; reactions happen through events that can later move to a broker.
