@@ -21,3 +21,7 @@ The [integration tests](tests/ShopQuest.IntegrationTests/Orders/IdempotentPayTes
 
 - [Architecture decisions](docs/adr/README.md)
 - [Deployment proposal and failure modes](docs/architecture/system-design.md)
+
+## React storefront
+
+Run the API and Vite together using the [local setup and interview exercises](web/README.md). The browser uses Vite's development proxy. The .NET service remains unchanged.
