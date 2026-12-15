@@ -8,5 +8,6 @@ public enum PaymentOutcome
 
 public interface IPayments
 {
-    Task<PaymentOutcome> ChargeAsync(Guid orderId, decimal amount, CancellationToken ct = default);
+    Task<PaymentOutcome> ChargeAsync(Guid orderId, decimal amount, string idempotencyKey, CancellationToken ct = default);
+    Task<PaymentOutcome?> FindAsync(string idempotencyKey, CancellationToken ct = default);
 }

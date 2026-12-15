@@ -6,5 +6,5 @@ public sealed class FakePaymentGateway : IPaymentGateway
 {
     public const decimal Limit = 1000m;
 
-    public Task<bool> AuthorizeAsync(Guid paymentId, decimal amount, CancellationToken ct = default) => Task.FromResult(amount <= Limit);
+    public Task<bool> AuthorizeAsync(string idempotencyKey, decimal amount, CancellationToken ct = default) => Task.FromResult(amount <= Limit);
 }
