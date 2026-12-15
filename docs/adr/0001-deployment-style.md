@@ -16,7 +16,7 @@ A team of 3 .NET developers, one product, requirements still changing every week
 Modular monolith.
 
 ## Justification
-We chose Modular monolith because it's a system with 3 devs, and with requirements changing every week, the cost that matters is the cost of change... A modular monolith keeps one database and one deploy so, it's cheap, while de boundaries keep strong we can extract the application to a Microservice if any number justifies it
+A team of three can change module contracts and deploy the API together. A separate service becomes worthwhile if a module needs independent scaling or releases.
 
 ## Consequences
 - One deployable with strong module boundaries: the simplicity of a monolith now, the option of microservices later.

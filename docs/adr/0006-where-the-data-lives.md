@@ -15,7 +15,7 @@ One PostgreSQL in production; one budget; no dedicated database administrator.
 One database, one schema per module.
 
 ## Justification
-We chose one database, one schema per module because one server fits the budget and the absence of a DBA, and a schema per module makes ownership explicit and testable. It is also the step that makes "extract payments to its own database" possible later
+A single database keeps operational costs low. Separate schemas make ownership explicit and reduce the work of moving Payments to its own database later.
 
 ## Consequences
 - Ownership is explicit and enforceable, and it costs one server.

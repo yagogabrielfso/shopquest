@@ -4,7 +4,7 @@ Status: Accepted
 Date: 2026-12-10
 
 ## Context
-The portfolio must prove the system works and that its boundaries hold.
+Changes to checkout must preserve business rules and module boundaries.
 
 ## Options considered
 - Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests
@@ -16,7 +16,7 @@ The portfolio must prove the system works and that its boundaries hold.
 Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests.
 
 ## Justification
-Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests. A portfolio must prove behavior and boundaries: integration tests on a real PostgreSQL (Testcontainers) catch what mocks hide, and architecture tests fail the build when a module reaches into another
+Architecture tests catch forbidden dependencies. Unit tests exercise domain rules quickly. PostgreSQL integration tests are planned to cover relational constraints that the in-memory provider cannot enforce.
 
 ## Consequences
 - Cross-cutting code in one place; tests that catch real database behavior and broken boundaries.

@@ -16,7 +16,7 @@ A web store and a mobile app consume the API; errors must be understandable by b
 REST + ProblemDetails + Result pattern + validation in the pipeline.
 
 ## Justification
-REST + ProblemDetails + Result pattern + validation in the pipeline. Two clients (web and mobile) need predictable errors: ProblemDetails is the HTTP standard, and Result keeps expected failures
+Web and mobile clients need consistent error responses. Handlers return expected failures as values and the HTTP adapter maps them to Problem Details.
 
 ## Consequences
 - Predictable errors, no exceptions for control flow, one place for validation.
