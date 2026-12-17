@@ -1,4 +1,5 @@
-﻿using ShopQuest.Modules.Catalog;
+﻿using ShopQuest.Api;
+using ShopQuest.Modules.Catalog;
 using ShopQuest.Modules.Catalog.Adapters.Inbound;
 using ShopQuest.Modules.Orders;
 using ShopQuest.Modules.Orders.Adapters.Inbound;
@@ -23,6 +24,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+await app.MigrateModulesInDevelopmentAsync();
 app.MapCatalogEndpoints();
 app.MapOrderEndpoints();
 

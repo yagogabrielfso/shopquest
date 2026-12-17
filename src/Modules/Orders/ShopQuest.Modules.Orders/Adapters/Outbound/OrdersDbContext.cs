@@ -10,7 +10,7 @@ public sealed class OrdersDbContext(DbContextOptions<OrdersDbContext> options) :
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema("orders");
+        modelBuilder.HasDefaultSchema(OrdersModule.Schema);
         modelBuilder.Entity<Order>(e =>
         {
             e.HasKey(x => x.Id);
