@@ -1,11 +1,10 @@
-﻿namespace ShopQuest.IntegrationTests.Catalog;
+namespace ShopQuest.IntegrationTests.Catalog;
 
 using System.Net;
 using System.Net.Http.Json;
 
-using Microsoft.AspNetCore.Mvc.Testing;
-
-public class CreateThenListTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+[Collection(PostgresDatabase.Name)]
+public class CreateThenListTests(ShopQuestFactory factory)
 {
     private sealed record ProductItem(Guid Id, string Name, decimal Price);
 

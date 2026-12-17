@@ -10,7 +10,7 @@ public sealed class PaymentsDbContext(DbContextOptions<PaymentsDbContext> option
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema("payments");
+        modelBuilder.HasDefaultSchema(PaymentsModule.Schema);
         modelBuilder.Entity<Payment>(e =>
         {
             e.HasKey(x => x.Id);

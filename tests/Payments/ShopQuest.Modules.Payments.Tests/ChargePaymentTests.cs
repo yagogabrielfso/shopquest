@@ -58,10 +58,8 @@ public class ChargePaymentTests
 
         public Task<Payment?> FindByKeyAsync(string idempotencyKey, CancellationToken ct = default) => Task.FromResult(_byKey.GetValueOrDefault(idempotencyKey));
 
-        public Task AddAsync(Payment payment, CancellationToken ct = default)
-        {
-            _byKey.Add(payment.IdempotencyKey, payment);
-            return Task.CompletedTask;
-        }
+        public Task<bool> TryReserveAsync(Payment payment, CancellationToken ct = default) => Task.FromResult(_byKey.TryAdd(payment.IdempotencyKey, payment));
+
+        public Task SaveAsync(Payment payment, CancellationToken ct = default) => Task.CompletedTask;
     }
 }

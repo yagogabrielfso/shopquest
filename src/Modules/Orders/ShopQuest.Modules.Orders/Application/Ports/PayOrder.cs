@@ -25,6 +25,11 @@ public sealed class PayOrderHandler(IOrderRepository orders, IPayments payments)
         }
 
         var outcome = await payments.ChargeAsync(order.Id, order.Total, key, ct);
+        if (outcome == PaymentOutcome.Pending)
+        {
+            return new PayOrderResult(true, order.Status, "A payment with this key is in progress: retry with the same key.");
+        }
+
         if (outcome == PaymentOutcome.Approved)
         {
             order.MarkPaid();
