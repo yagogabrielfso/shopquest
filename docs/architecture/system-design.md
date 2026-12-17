@@ -59,11 +59,11 @@ flowchart LR
   end
   nnmxgogo8cpa76["Payment provider"]
   nnmxr1axpd27c5["Secrets"]
-  nnmxgo8cog1xey -->|"sync"| nnmxgo9qk3pkt8
-  nnmxgo9qk3pkt8 -->|"sync"| nnmxgocbyh45py
-  nnmxgocbyh45py -->|"sync"| nnmxgoej0vbmyf
-  nnmxgocbyh45py -->|"sync"| nnmxgogo8cpa76
-  nnmxgocbyh45py -->|"sync"| nnmxr1axpd27c5
+  nnmxgo8cog1xey -->|"HTTPS"| nnmxgo9qk3pkt8
+  nnmxgo9qk3pkt8 -->|"forwards"| nnmxgocbyh45py
+  nnmxgocbyh45py -->|"SQL, one schema per module"| nnmxgoej0vbmyf
+  nnmxgocbyh45py -->|"authorize, idempotency key"| nnmxgogo8cpa76
+  nnmxgocbyh45py -->|"connection string at startup"| nnmxr1axpd27c5
 ```
 
 Editable version: [`system-design.drawio`](system-design.drawio) (open in draw.io / diagrams.net or the VS Code extension).
