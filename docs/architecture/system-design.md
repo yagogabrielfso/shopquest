@@ -1,6 +1,6 @@
 # ShopQuest deployment proposal
 
-The API currently runs as a single process with in-memory storage and a simulated payment gateway. The following diagram describes a proposed AWS deployment.
+The API runs as a single process (a modular monolith) backed by PostgreSQL, with one schema per module, and a simulated payment gateway. The first diagram is the proposed AWS deployment; the second page of the editable diagram shows local development.
 
 ```mermaid
 flowchart LR
@@ -10,14 +10,30 @@ flowchart LR
       ALB[Application Load Balancer]
     end
     subgraph Private
-      API[ASP.NET Core on ECS] --> DB[(PostgreSQL on RDS)]
+      subgraph API[ASP.NET Core on ECS]
+        Catalog
+        Orders
+        Payments
+      end
+      subgraph DB[PostgreSQL on RDS]
+        SC[(schema catalog)]
+        SO[(schema orders)]
+        SP[(schema payments)]
+      end
+      Catalog --> SC
+      Orders --> SO
+      Payments --> SP
     end
     ALB --> API
   end
-  API --> Provider[External payment provider]
+  Payments --> Provider[External payment provider]
 ```
 
-[Editable diagram](system-design.drawio)
+[Editable diagram](system-design.drawio) (two pages: AWS deployment proposal and local development)
+
+## Local development
+
+`docker compose up -d` starts PostgreSQL 17 with a persistent volume and a healthcheck. In Development, the API applies each module's migrations at startup; each module keeps its own `__EFMigrationsHistory` table in its own schema. Integration tests start a throwaway PostgreSQL with Testcontainers and run the same migrations. Other environments run a migration bundle in the pipeline before the new version goes live.
 
 ## Deployment trade-offs
 
@@ -26,5 +42,5 @@ One deployment keeps pricing, order placement and payment coordination in proces
 ## Failure modes
 
 - **Repeated request after completion.** Orders scopes the client key to the order. Payments can look up the saved outcome for that attempt.
-- **Concurrent attempts.** Two requests can both miss the initial lookup. A unique index can prevent duplicate records in PostgreSQL, but authorization currently happens before persistence.
+- **Concurrent attempts.** Two requests can both miss the initial lookup. Payments now reserves the idempotency key with a unique index before calling the provider: the request that loses the insert returns the winner's outcome, or Pending while the winner is still authorizing.
 - **Timeout after authorization.** The provider may have charged the customer even when the API has no saved outcome. Production deployment requires provider-side deduplication and reconciliation of uncertain outcomes.
