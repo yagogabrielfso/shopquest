@@ -4,9 +4,8 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 
-using Microsoft.AspNetCore.Mvc.Testing;
-
-public class PlaceAndPayTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+[Collection(PostgresDatabase.Name)]
+public class PlaceAndPayTests(ShopQuestFactory factory)
 {
     private sealed record OrderCreated(Guid Id);
 
