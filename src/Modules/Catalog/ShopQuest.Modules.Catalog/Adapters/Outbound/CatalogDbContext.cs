@@ -1,4 +1,4 @@
-﻿namespace ShopQuest.Modules.Catalog.Adapters.Outbound;
+namespace ShopQuest.Modules.Catalog.Adapters.Outbound;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +10,7 @@ public sealed class CatalogDbContext(DbContextOptions<CatalogDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema("catalog");
+        modelBuilder.HasDefaultSchema(CatalogModule.Schema);
         modelBuilder.Entity<Product>(e =>
         {
             e.HasKey(x => x.Id);
