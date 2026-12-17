@@ -14,6 +14,12 @@ public sealed class ChargePaymentHandler(IPaymentGateway gateway, IPaymentReposi
         }
 
         var payment = new Payment(orderId, amount, idempotencyKey);
+        if (!await payments.TryReserveAsync(payment, ct))
+        {
+            var winner = await payments.FindByKeyAsync(idempotencyKey, ct);
+            return winner is null ? PaymentOutcome.Pending : ToOutcome(winner);
+        }
+
         var approved = await gateway.AuthorizeAsync(payment.IdempotencyKey, payment.Amount, ct);
         if (approved)
         {
@@ -24,7 +30,7 @@ public sealed class ChargePaymentHandler(IPaymentGateway gateway, IPaymentReposi
             payment.Decline();
         }
 
-        await payments.AddAsync(payment, ct);
+        await payments.SaveAsync(payment, ct);
         return ToOutcome(payment);
     }
 
@@ -34,5 +40,10 @@ public sealed class ChargePaymentHandler(IPaymentGateway gateway, IPaymentReposi
         return payment is null ? null : ToOutcome(payment);
     }
 
-    private static PaymentOutcome ToOutcome(Payment payment) => payment.Status == PaymentStatus.Approved ? PaymentOutcome.Approved : PaymentOutcome.Declined;
+    private static PaymentOutcome ToOutcome(Payment payment) => payment.Status switch
+    {
+        PaymentStatus.Approved => PaymentOutcome.Approved,
+        PaymentStatus.Declined => PaymentOutcome.Declined,
+        _ => PaymentOutcome.Pending,
+    };
 }

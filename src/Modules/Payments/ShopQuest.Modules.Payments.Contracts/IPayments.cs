@@ -4,6 +4,7 @@ public enum PaymentOutcome
 {
     Approved,
     Declined,
+    Pending,
 }
 
 public interface IPayments
