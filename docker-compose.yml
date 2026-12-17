@@ -1,0 +1,20 @@
+# Local PostgreSQL for ShopQuest (v0.4). Start: docker compose up -d   Stop: docker compose down
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shopquest
+      POSTGRES_USER: shopquest
+      POSTGRES_PASSWORD: shopquest-dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopquest-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopquest -d shopquest"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  shopquest-data:
