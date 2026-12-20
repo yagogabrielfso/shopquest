@@ -11,3 +11,4 @@
 - [0009. API style and error handling](0009-api-style-and-error-handling.md) — REST + ProblemDetails + Result pattern + validation in the pipeline
 - [0010. Cross-cutting concerns and tests](0010-cross-cutting-concerns-and-tests.md) — Pipeline behaviors (logging, validation, transactions), OpenTelemetry, test pyramid with Testcontainers and architecture tests
 - [0011. Git workflow and quality gates](0011-git-workflow-and-quality-gates.md) - Branch per ticket, squash merge, automated quality gates on every PR
+- [0012. Shopping assistant](0012-shopping-assistant.md) - Separate Python service built with LangGraph, calling the public API
