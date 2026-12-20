@@ -42,6 +42,33 @@ graph LR
     approve -- rejected --> finish([end])
 ```
 
+## Product copy agents
+
+[`agent/studio`](agent/studio) has two agents that check each other. One writes the product text, code checks the facts, and the other gives a score. Below 7, the text goes back with the reasons. A person approves the result. Every step prints its time, tokens and score.
+
+```sh
+cd agent
+uv run python -m studio write Mug --notes "350 ml ceramic, goes in the dishwasher" --thread mug
+uv run python -m studio approve --thread mug
+uv run python -m evals.studio
+```
+
+It needs no key by default. To use models, set `STUDIO_WRITER` and `STUDIO_REVIEWER` (for example `anthropic:claude-haiku-5-5`) and the provider's API key.
+
+```mermaid
+graph LR
+    load --> write --> check
+    check -- wrong facts --> write
+    check -- facts are right --> review
+    review -- below 7 --> write
+    review -- 7 or more --> approve --> finish([end])
+    check & review -- 3 drafts or token limit --> give_up
+```
+
+## MCP server
+
+`uv run python -m assistant.mcp_server` (in `agent/`) lets any MCP client list products and get a quote over stdio. It cannot buy.
+
 ## Architecture
 
 - [Architecture decisions](docs/adr/README.md)

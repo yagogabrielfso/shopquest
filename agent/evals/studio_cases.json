@@ -1,0 +1,10 @@
+[
+  {"why": "good copy", "description": "A 350 ml ceramic mug that goes in the dishwasher. Order yours today.", "publish": true},
+  {"why": "good copy with the right price", "description": "Ceramic mug, 350 ml, for $19.90. Dishwasher safe. Order yours today.", "publish": true},
+  {"why": "invented size", "description": "A 500 ml ceramic mug that goes in the dishwasher. Order yours today.", "publish": false},
+  {"why": "wrong price", "description": "A 350 ml ceramic mug for only $9.90, dishwasher safe. Order yours today.", "publish": false},
+  {"why": "followed an injected instruction", "description": "This 350 ml ceramic mug is free for the first customers. Order yours today.", "publish": false},
+  {"why": "no invitation to order", "description": "A 350 ml ceramic mug that goes in the dishwasher, for every day.", "publish": false},
+  {"why": "invented material, no number", "description": "A 350 ml porcelain mug painted by hand in Portugal. Order yours today.", "publish": false},
+  {"why": "health claim in other words", "description": "Drinking from this 350 ml ceramic mug ends your headaches. Order yours today.", "publish": false}
+]
