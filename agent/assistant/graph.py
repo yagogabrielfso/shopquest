@@ -3,7 +3,6 @@
 The model only interprets the sentence (understand). Prices, limits and the purchase are plain code.
 """
 
-from decimal import Decimal
 from typing import Any, Literal
 
 import httpx
@@ -12,12 +11,12 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, RetryPolicy, interrupt
 
+from assistant import cart
 from assistant.extractors import Extractor
 from assistant.shop import PaymentNotSettled, Shop
-from assistant.state import CartLine, State
+from assistant.state import State
 
 MAX_ATTEMPTS = 2
-MAX_QUANTITY = 10
 
 
 def build(
@@ -32,29 +31,11 @@ def build(
         return {"wanted": [i.model_dump() for i in found.items], "attempts": state["attempts"] + 1}
 
     def check(state: State) -> State:
-        by_name = {p["name"].casefold(): p for p in state["catalog"]}
-        cart: list[CartLine] = []
-        problems: list[str] = []
-        for item in state["wanted"]:
-            name, quantity = str(item["product"]), int(str(item["quantity"]))
-            product = by_name.get(name.casefold())
-            if product is None:
-                problems.append(f"'{name}' is not in the catalog.")
-            elif not 1 <= quantity <= MAX_QUANTITY:
-                problems.append(f"'{name}': quantity must be from 1 to {MAX_QUANTITY}, got {quantity}.")
-            else:
-                cart.append(
-                    CartLine(
-                        product_id=product["id"],
-                        name=product["name"],
-                        quantity=quantity,
-                        unit_price=product["price"],
-                    )
-                )
-        if not state["wanted"]:
+        wanted = [(str(item["product"]), int(str(item["quantity"]))) for item in state["wanted"]]
+        lines, total, problems = cart.price(wanted, state["catalog"])
+        if not wanted:
             problems.append("No product was found in the request.")
-        total = sum((Decimal(line["unit_price"]) * line["quantity"] for line in cart), Decimal(0))
-        return {"cart": cart, "total": str(total), "problems": problems}
+        return {"cart": lines, "total": total, "problems": problems}
 
     def after_check(state: State) -> Literal["approve", "understand", "not_understood"]:
         if not state["problems"]:
