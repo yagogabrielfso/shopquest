@@ -17,4 +17,9 @@ public sealed class EfProductRepository(CatalogDbContext db) : IProductRepositor
     {
         return await db.Products.AsNoTracking().ToListAsync(ct);
     }
+
+    // Tracked on purpose: SaveAsync writes the changes made to the product returned here (same scoped DbContext).
+    public Task<Product?> FindAsync(Guid id, CancellationToken ct = default) => db.Products.FirstOrDefaultAsync(p => p.Id == id, ct);
+
+    public Task SaveAsync(Product product, CancellationToken ct = default) => db.SaveChangesAsync(ct);
 }

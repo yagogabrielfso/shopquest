@@ -1,4 +1,4 @@
-# Local PostgreSQL for ShopQuest (v0.4). Start: docker compose up -d   Stop: docker compose down
+# Local PostgreSQL (v0.4) and Redis (v0.5) for ShopQuest. Start: docker compose up -d   Stop: docker compose down
 services:
   postgres:
     image: postgres:17
@@ -12,6 +12,17 @@ services:
       - shopquest-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U shopquest -d shopquest"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Cache only (v0.5): no volume, a restart starts empty and the API refills it from PostgreSQL.
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 10
